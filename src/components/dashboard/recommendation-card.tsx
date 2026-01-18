@@ -1,0 +1,105 @@
+'use client';
+
+import { useFormState, useFormStatus } from 'react-dom';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { getTradingRecommendation } from '@/app/actions';
+import { Loader2, Zap } from 'lucide-react';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
+import { Progress } from '../ui/progress';
+import { Badge } from '../ui/badge';
+import type { GenerateTradingRecommendationsOutput } from '@/ai/flows/generate-trading-recommendations';
+import { useToast } from '@/hooks/use-toast';
+import { useEffect } from 'react';
+
+const initialState: {
+    recommendation?: GenerateTradingRecommendationsOutput,
+    error?: string,
+} = {
+  recommendation: undefined,
+  error: undefined,
+};
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" disabled={pending} className="w-full">
+      {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+      <Zap className="mr-2 h-4 w-4" /> Get Recommendation
+    </Button>
+  );
+}
+
+export default function RecommendationCard() {
+  const [state, formAction] = useFormState(getTradingRecommendation, initialState);
+  const { toast } = useToast();
+
+   useEffect(() => {
+    if (state.error) {
+      toast({
+        title: "Recommendation Error",
+        description: state.error,
+        variant: "destructive"
+      })
+    }
+  }, [state.error, toast])
+
+  const getRecommendationBadge = (rec: string | undefined) => {
+    if (!rec) return null;
+    switch (rec.toUpperCase()) {
+        case 'BUY': return <Badge className="bg-emerald-600 hover:bg-emerald-600/90 border-transparent text-primary-foreground">BUY</Badge>;
+        case 'SELL': return <Badge variant="destructive">SELL</Badge>;
+        case 'HOLD': return <Badge variant="secondary">HOLD</Badge>;
+        default: return <Badge>{rec}</Badge>;
+    }
+  }
+
+  return (
+    <Card className="flex flex-col">
+      <CardHeader>
+        <CardTitle className="font-headline">AI Trading Recommendation</CardTitle>
+        <CardDescription>Provide context to get an AI-driven trading recommendation for SPY.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex-1 space-y-4">
+        <form action={formAction} className="space-y-4">
+            <div className='space-y-1.5'>
+                <Label htmlFor="realTimeData">Real-time Data</Label>
+                <Input name="realTimeData" id="realTimeData" placeholder="e.g., SPY at $451.20, volume increasing" required />
+            </div>
+            <div className='space-y-1.5'>
+                <Label htmlFor="historicalAnalysis">Historical Analysis</Label>
+                <Textarea name="historicalAnalysis" id="historicalAnalysis" placeholder="e.g., Approaching resistance at $452.50" required />
+            </div>
+            <div className='space-y-1.5'>
+                <Label htmlFor="newsEvents">News Events</Label>
+                <Textarea name="newsEvents" id="newsEvents" placeholder="e.g., Favorable inflation report released" required />
+            </div>
+          <SubmitButton />
+        </form>
+        {state?.recommendation && (
+          <div className="mt-4 space-y-4 rounded-lg border bg-card p-4">
+            <div className="flex justify-between items-center">
+                <h3 className="font-semibold text-foreground">Recommendation:</h3>
+                {getRecommendationBadge(state.recommendation.recommendation)}
+            </div>
+            
+            <div className='space-y-2'>
+                <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Confidence Level</span>
+                    <span className="font-semibold">{Math.round(state.recommendation.confidenceLevel * 100)}%</span>
+                </div>
+                <Progress value={state.recommendation.confidenceLevel * 100} className="h-2" />
+            </div>
+
+            <div className='space-y-2'>
+                <h4 className="font-semibold text-sm text-foreground">Rationale:</h4>
+                <p className="text-sm text-muted-foreground">{state.recommendation.rationale}</p>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
