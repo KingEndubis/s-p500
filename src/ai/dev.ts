@@ -15,3 +15,4 @@ try {
 import '@/ai/flows/generate-trading-recommendations.ts';
 import '@/ai/flows/summarize-impactful-news.ts';
 import '@/ai/flows/review-trading-inputs.ts';
+import '@/ai/flows/plan-code-changes.ts';

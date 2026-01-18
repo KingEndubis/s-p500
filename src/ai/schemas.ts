@@ -24,3 +24,15 @@ export const SummarizeImpactfulNewsInputSchema = z.object({
 export const SummarizeImpactfulNewsOutputSchema = z.object({
   summary: z.string().describe('A concise summary of the news article and its potential impact on the S&P 500 ETF.'),
 });
+
+export const PlanCodeChangesInputSchema = z.object({
+  featureDescription: z.string().describe('A description of the new feature or change requested.'),
+});
+
+export const PlanCodeChangesOutputSchema = z.object({
+  plan: z.array(z.object({
+    filePath: z.string().describe('The full path to the file that needs to be modified or created.'),
+    changeDescription: z.string().describe('A detailed description of the changes required for this file.'),
+  })).describe('A step-by-step plan of file modifications.'),
+  summary: z.string().describe('A concise summary of the overall implementation plan.'),
+});

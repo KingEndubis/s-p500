@@ -3,6 +3,7 @@ import ChartCard from '@/components/dashboard/chart-card';
 import RecommendationCard from '@/components/dashboard/recommendation-card';
 import NewsCard from '@/components/dashboard/news-card';
 import AlertsCard from '@/components/dashboard/alerts-card';
+import GithubAgentCard from '@/components/dashboard/github-agent-card';
 
 export default function Home() {
   return (
@@ -20,6 +21,9 @@ export default function Home() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
           <NewsCard />
           <RecommendationCard />
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:gap-8">
+            <GithubAgentCard />
         </div>
       </main>
     </div>

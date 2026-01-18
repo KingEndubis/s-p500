@@ -2,6 +2,7 @@
 import { summarizeImpactfulNews } from '@/ai/flows/summarize-impactful-news';
 import { generateTradingRecommendations, type GenerateTradingRecommendationsOutput } from '@/ai/flows/generate-trading-recommendations';
 import { reviewTradingInputs, type ReviewTradingInputsOutput } from '@/ai/flows/review-trading-inputs';
+import { planCodeChanges, type PlanCodeChangesOutput } from '@/ai/flows/plan-code-changes';
 import { z } from 'zod';
 
 export async function getNewsSummary(prevState: { summary?: string; error?: string }, formData: FormData): Promise<{ summary?: string; error?: string }> {
@@ -33,7 +34,7 @@ export async function handleRecommendationAction(
     const schema = z.object({
         realTimeData: z.string().min(1, 'Real-time data is required.'),
         historicalAnalysis: z.string().min(1, 'Historical analysis is required.'),
-        newsEvents: z.string().min(1, 'News events are required.'),
+        newsEvents: z.string().min(1, 'News events is required.'),
         action: z.enum(['review', 'recommend']),
     });
 
@@ -72,4 +73,30 @@ export async function handleRecommendationAction(
     }
 
     return { error: 'Invalid action.' };
+}
+
+export async function handlePlanGeneratorAction(
+    prevState: { plan?: PlanCodeChangesOutput; error?: string },
+    formData: FormData
+): Promise<{ plan?: PlanCodeChangesOutput; error?: string }> {
+  const schema = z.object({
+    featureDescription: z.string().min(10, 'Feature description is too short.'),
+  });
+  
+  const validatedFields = schema.safeParse({
+    featureDescription: formData.get('featureDescription'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      error: validatedFields.error.flatten().fieldErrors.featureDescription?.[0],
+    };
+  }
+
+  try {
+    const result = await planCodeChanges({ featureDescription: validatedFields.data.featureDescription });
+    return { plan: result, error: undefined };
+  } catch (e) {
+    return { plan: undefined, error: 'Failed to generate plan. Please try again.' };
+  }
 }
