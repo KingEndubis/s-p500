@@ -10,15 +10,16 @@ import { Skeleton } from "../ui/skeleton";
 const chartConfig = {
   price: {
     label: "Price ($)",
+    color: "hsl(var(--muted-foreground))",
   },
   call: {
     label: "Call Entry",
-    color: "hsl(var(--chart-2))",
+    color: "hsl(var(--chart-1))",
     icon: TrendingUp,
   },
   put: {
     label: "Put Entry",
-    color: "hsl(var(--destructive))",
+    color: "hsl(var(--chart-2))",
     icon: TrendingDown,
   },
 } satisfies import("@/components/ui/chart").ChartConfig;
@@ -47,7 +48,7 @@ export default function ChartCard() {
         return (
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">S&amp;P 500 ETF (SPY) Real-Time</CardTitle>
+                    <CardTitle className="font-headline">S&P 500 ETF (SPY) Real-Time</CardTitle>
                     <CardDescription>Minute-by-minute price action with simulated entry points.</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -66,7 +67,7 @@ export default function ChartCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">S&amp;P 500 ETF (SPY) Real-Time</CardTitle>
+        <CardTitle className="font-headline">S&P 500 ETF (SPY) Real-Time</CardTitle>
         <CardDescription>Minute-by-minute price action with simulated entry points.</CardDescription>
       </CardHeader>
       <CardContent>
@@ -84,8 +85,8 @@ export default function ChartCard() {
                 <ReferenceLine y={resistance} label={{ value: "Resistance", position: "insideTopRight", fill: "hsl(var(--muted-foreground))", fontSize: 12 }} stroke="hsl(var(--muted-foreground))" strokeDasharray="3 3" />
                 <ReferenceLine y={support} label={{ value: "Support", position: "insideBottomRight", fill: "hsl(var(--muted-foreground))", fontSize: 12 }} stroke="hsl(var(--muted-foreground))" strokeDasharray="3 3" />
                 
-                <ReferenceDot ifOverflow="extendDomain" x={chartData[15]?.time} y={chartData[15]?.price} r={6} fill="hsl(var(--chart-2))" stroke="hsl(var(--background))" strokeWidth={2} name="call" />
-                <ReferenceDot ifOverflow="extendDomain" x={chartData[40]?.time} y={chartData[40]?.price} r={6} fill="hsl(var(--destructive))" stroke="hsl(var(--background))" strokeWidth={2} name="put"/>
+                <ReferenceDot ifOverflow="extendDomain" x={chartData[15]?.time} y={chartData[15]?.price} r={6} fill="hsl(var(--chart-1))" stroke="hsl(var(--background))" strokeWidth={2} name="call" />
+                <ReferenceDot ifOverflow="extendDomain" x={chartData[40]?.time} y={chartData[40]?.price} r={6} fill="hsl(var(--chart-2))" stroke="hsl(var(--background))" strokeWidth={2} name="put"/>
               </LineChart>
             </ResponsiveContainer>
         </ChartContainer>

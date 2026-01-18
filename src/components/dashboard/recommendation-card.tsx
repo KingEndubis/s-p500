@@ -63,7 +63,7 @@ export default function RecommendationCard() {
   const getRecommendationBadge = (rec: string | undefined) => {
     if (!rec) return null;
     switch (rec.toUpperCase()) {
-        case 'BUY': return <Badge className="bg-emerald-600 hover:bg-emerald-600/90 border-transparent text-primary-foreground">BUY</Badge>;
+        case 'BUY': return <Badge variant="default">BUY</Badge>;
         case 'SELL': return <Badge variant="destructive">SELL</Badge>;
         case 'HOLD': return <Badge variant="secondary">HOLD</Badge>;
         default: return <Badge>{rec}</Badge>;

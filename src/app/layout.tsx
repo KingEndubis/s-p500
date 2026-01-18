@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'ETF Insight',
-  description: 'AI-powered insights for S&P 500 ETF options trading.',
+  title: 'Trade Insight',
+  description: 'AI-powered trading insights for savvy investors.',
 };
 
 export default function RootLayout({
