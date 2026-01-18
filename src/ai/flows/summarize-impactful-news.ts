@@ -10,15 +10,9 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { SummarizeImpactfulNewsInputSchema, SummarizeImpactfulNewsOutputSchema } from '../schemas';
 
-const SummarizeImpactfulNewsInputSchema = z.object({
-  newsArticle: z.string().describe('The content of the news article or government update.'),
-});
 export type SummarizeImpactfulNewsInput = z.infer<typeof SummarizeImpactfulNewsInputSchema>;
-
-const SummarizeImpactfulNewsOutputSchema = z.object({
-  summary: z.string().describe('A concise summary of the news article and its potential impact on the S&P 500 ETF.'),
-});
 export type SummarizeImpactfulNewsOutput = z.infer<typeof SummarizeImpactfulNewsOutputSchema>;
 
 export async function summarizeImpactfulNews(input: SummarizeImpactfulNewsInput): Promise<SummarizeImpactfulNewsOutput> {

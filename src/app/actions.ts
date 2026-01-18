@@ -1,6 +1,7 @@
 'use server';
 import { summarizeImpactfulNews } from '@/ai/flows/summarize-impactful-news';
 import { generateTradingRecommendations, type GenerateTradingRecommendationsOutput } from '@/ai/flows/generate-trading-recommendations';
+import { reviewTradingInputs, type ReviewTradingInputsOutput } from '@/ai/flows/review-trading-inputs';
 import { z } from 'zod';
 
 export async function getNewsSummary(prevState: { summary?: string; error?: string }, formData: FormData): Promise<{ summary?: string; error?: string }> {
@@ -25,20 +26,22 @@ export async function getNewsSummary(prevState: { summary?: string; error?: stri
   }
 }
 
-export async function getTradingRecommendation(
-    prevState: { recommendation?: GenerateTradingRecommendationsOutput, error?: string },
+export async function handleRecommendationAction(
+    prevState: { recommendation?: GenerateTradingRecommendationsOutput, review?: ReviewTradingInputsOutput, error?: string },
     formData: FormData
-): Promise<{ recommendation?: GenerateTradingRecommendationsOutput, error?: string }> {
+): Promise<{ recommendation?: GenerateTradingRecommendationsOutput, review?: ReviewTradingInputsOutput, error?: string }> {
     const schema = z.object({
         realTimeData: z.string().min(1, 'Real-time data is required.'),
         historicalAnalysis: z.string().min(1, 'Historical analysis is required.'),
         newsEvents: z.string().min(1, 'News events are required.'),
+        action: z.enum(['review', 'recommend']),
     });
 
     const data = {
         realTimeData: formData.get('realTimeData'),
         historicalAnalysis: formData.get('historicalAnalysis'),
         newsEvents: formData.get('newsEvents'),
+        action: formData.get('action'),
     }
 
     const validatedFields = schema.safeParse(data);
@@ -49,11 +52,24 @@ export async function getTradingRecommendation(
             error: Object.values(errors).flat().join(' '),
         };
     }
+    
+    const { action, ...inputData } = validatedFields.data;
 
-    try {
-        const result = await generateTradingRecommendations(validatedFields.data);
-        return { recommendation: result, error: undefined };
-    } catch (e) {
-        return { recommendation: undefined, error: 'Failed to generate recommendation. Please try again.' };
+    if (action === 'review') {
+        try {
+            const result = await reviewTradingInputs(inputData);
+            return { review: result, error: undefined, recommendation: undefined };
+        } catch (e) {
+            return { review: undefined, error: 'Failed to review inputs. Please try again.' };
+        }
+    } else if (action === 'recommend') {
+        try {
+            const result = await generateTradingRecommendations(inputData);
+            return { recommendation: result, error: undefined, review: undefined };
+        } catch (e) {
+            return { recommendation: undefined, error: 'Failed to generate recommendation. Please try again.' };
+        }
     }
+
+    return { error: 'Invalid action.' };
 }

@@ -10,19 +10,9 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { GenerateTradingRecommendationsInputSchema, GenerateTradingRecommendationsOutputSchema } from '../schemas';
 
-const GenerateTradingRecommendationsInputSchema = z.object({
-  realTimeData: z.string().describe('Real-time market data for the S&P 500 ETF.'),
-  historicalAnalysis: z.string().describe('Historical analysis of the S&P 500 ETF, including patterns and support/resistance levels.'),
-  newsEvents: z.string().describe('Recent news events and government updates impacting the S&P 500 ETF.'),
-});
 export type GenerateTradingRecommendationsInput = z.infer<typeof GenerateTradingRecommendationsInputSchema>;
-
-const GenerateTradingRecommendationsOutputSchema = z.object({
-  recommendation: z.string().describe('A trading recommendation based on the provided data.'),
-  confidenceLevel: z.number().describe('The confidence level (0-1) for the recommendation.'),
-  rationale: z.string().describe('The rationale behind the recommendation.'),
-});
 export type GenerateTradingRecommendationsOutput = z.infer<typeof GenerateTradingRecommendationsOutputSchema>;
 
 export async function generateTradingRecommendations(input: GenerateTradingRecommendationsInput): Promise<GenerateTradingRecommendationsOutput> {
