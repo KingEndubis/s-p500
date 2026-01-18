@@ -1,12 +1,12 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { getNewsSummary } from '@/app/actions';
 import { Loader2, Newspaper } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const initialState = {
@@ -26,7 +26,7 @@ function SubmitButton() {
 }
 
 export default function NewsCard() {
-  const [state, formAction] = useFormState(getNewsSummary, initialState);
+  const [state, formAction] = useActionState(getNewsSummary, initialState);
   const { toast } = useToast();
 
   useEffect(() => {

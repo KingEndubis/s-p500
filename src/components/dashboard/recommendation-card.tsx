@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -13,7 +13,7 @@ import { Badge } from '../ui/badge';
 import type { GenerateTradingRecommendationsOutput } from '@/ai/flows/generate-trading-recommendations';
 import type { ReviewTradingInputsOutput } from '@/ai/flows/review-trading-inputs';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 import { cn } from '@/lib/utils';
 
 const initialState: {
@@ -47,7 +47,7 @@ function ReviewButton() {
 }
 
 export default function RecommendationCard() {
-  const [state, formAction] = useFormState(handleRecommendationAction, initialState);
+  const [state, formAction] = useActionState(handleRecommendationAction, initialState);
   const { toast } = useToast();
 
    useEffect(() => {
